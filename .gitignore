@@ -1,3 +1,9 @@
+# Custom ignored things
+x64/
+w02-dyna.975239f3/
+.vs/
+
+
 # Prerequisites
 *.d
 
