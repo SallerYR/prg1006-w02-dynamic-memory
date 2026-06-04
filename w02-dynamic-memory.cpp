@@ -1,37 +1,50 @@
-// w02-dynamic-memory.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
+
 
 #include <iostream>
+#include <string>
 #include <new>
+
 using namespace std;
 
 
 int main()
 {
-    // claim memory on free store  for this string 
-    string* message = new string("Hello World!");
+	cout << "Welcome to the shop!" << endl;
+	 // set a hard limit of the number of items that a user can enter
+	const int maximumItems = 10;
 
-    cout << message << std::endl;
+	// set space in memory for the users shopping list items
+	string* shoppingList = new string[maximumItems];
+	
+	// keep track of how many items the user has entered
+	int itemCount = 0;
+	string userInput;
 
-    // release memory back to free store
-    delete message;
-    // specifically set the pointer back to null so we don't
-    // accidentally use it again and cause a runtime error
-    message = nullptr;
-    // confirm that the pointer is null
-    cout << message;
-    
-    try {
-        int* someNumberPointer = new int[1000000];
-        std::cout << someNumberPointer << std::endl;
-        if (someNumberPointer == nullptr) {
-            std::cout << "Memory allocation failed!" << std::endl;
-        }
-    }
-    catch (const std::bad_alloc& error) {
-        std::cout << "Memory allocation failed: " << error.what() << std::endl;
-        // we should return 1 here to close the app, but......
-    }
+	// prompt the user to enter items for their shopping list
+	while (itemCount < maximumItems)
+	{
+		cout << "Enter an item (or type 'done' to finish): ";
+		getline(cin, userInput);
 
-    std::cout << "See if this message appears after the catch message!" << std::endl;
+		if (userInput == "done")
+		{
+			break;
+		}
+
+		shoppingList[itemCount] = userInput;
+		itemCount++;
+	}
+
+	// display the user's shopping list
+	cout << "\nYour shopping list:" << endl;
+	for (int i = 0; i < itemCount; i++)
+	{
+		// make sure to do "shoppiglist[i] + 1" to display the human friendly list starting at 1 instead of 0 
+		cout << (i + 1) << ". " << shoppingList[i] << endl;
+	}
+
+	// free the dynamically allocated memory
+	delete[] shoppingList;
+
+	return 0;
 } 
